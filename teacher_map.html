@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_99aa8a6ed2f03f3f641a083c5900947f {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/leaflet.markercluster.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/MarkerCluster.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/MarkerCluster.Default.css"/>
+</head>
+<body>
+    
+    
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap');
+</style>
+    
+<div id="intro-overlay" style="position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7); /* Darken the background */
+            z-index: 10000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-family: Montserrat;
+            text-align: center;
+            font-size: 20px; /* Reduced font size */
+            cursor: pointer;">
+    In Fall 2024, EdSurge Research talked to 17 teachers around the world about how AI is impacting their classrooms.<br>
+    Click anywhere to meet the teachers.
+</div>
+    
+     <div id="map-legend" style="position: fixed;
+                 bottom: 20px; right: 20px; width: 200px; height: 100px; /* Adjusted size and position */
+                 border:2px solid grey; z-index:9999; font-size:12px; font-family: Montserrat; /* Smaller font size */
+                 background-color:white;
+                 display: none; /* Initially hidden */
+                 padding: 5px; /* Added padding */
+                 ">&nbsp; <b>Grade Level</b> <br>
+                 &nbsp; <i class="fa fa-user fa-xs" style="color:blue;"></i> Elementary School Teachers <br>
+                 &nbsp; <i class="fa fa-user fa-xs" style="color:green;"></i> Middle School Teachers <br>
+                 &nbsp; <i class="fa fa-user fa-xs" style="color:red;"></i> High School Teachers
+                 <br>
+      </div>
+      
+    
+<script>
+    var introOverlay = document.getElementById('intro-overlay');
+    var mapLegend = document.getElementById('map-legend');
+    if (introOverlay) {
+        introOverlay.onclick = function() {
+            introOverlay.style.display = 'none';
+            if (mapLegend) {
+                mapLegend.style.display = 'block'; // Show the legend
+            }
+        };
+    }
+</script>
+    
+            <div class="folium-map" id="map_99aa8a6ed2f03f3f641a083c5900947f" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_99aa8a6ed2f03f3f641a083c5900947f = L.map(
+                "map_99aa8a6ed2f03f3f641a083c5900947f",
+                {
+                    center: [0.0, 0.0],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 1,
+  "zoomControl": true,
+  "preferCanvas": false,
+  "noWrap": true,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_dee367adff6a4948a7e480a7b3c4127e = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_dee367adff6a4948a7e480a7b3c4127e.addTo(map_99aa8a6ed2f03f3f641a083c5900947f);
+        
+    
+            var marker_cluster_0de49a8ada6f53afac67a0d4b33c5aa3 = L.markerClusterGroup(
+                {
+}
+            );
+        
+    
+            var marker_f8626fa66dbbe248eb63368af79ba034 = L.marker(
+                [33.5325, -83.8547],
+                {
+}
+            ).addTo(marker_cluster_0de49a8ada6f53afac67a0d4b33c5aa3);
+        
+    
+            var icon_eddb14415bd35e9509e2d914d091fec1 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "user",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_28ac475c2aacacbc47eb0500aa542369 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_caf4ebfd3a6b059df8d3c620e1a1f000 = $(`<div id="html_caf4ebfd3a6b059df8d3c620e1a1f000" style="width: 100.0%; height: 100.0%;">         <b>Lisa Henderson</b><br>         I'm a high school teacher located in Griffin, GA.<br>         25-year veteran.<br>         School: AZ Kelsey Academy and Achievement ctr<br>         Type of School: Public<br>         Education: Master's degree completed or in progress<br>         Race/Ethnicity: Black or African American Individuals with origins in any of the Black racial groups of Africa, including, for example, African American, Jamaican, Haitian, Nigerian, Ethiopian, and Somali.         </div>`)[0];
+                popup_28ac475c2aacacbc47eb0500aa542369.setContent(html_caf4ebfd3a6b059df8d3c620e1a1f000);
+            
+        
+
+        marker_f8626fa66dbbe248eb63368af79ba034.bindPopup(popup_28ac475c2aacacbc47eb0500aa542369)
+        ;
+
+        
+    
+    
+            marker_f8626fa66dbbe248eb63368af79ba034.bindTooltip(
+                `<div>
+                     9th - 12th grades Teacher, 25 Years Experience
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_f8626fa66dbbe248eb63368af79ba034.setIcon(icon_eddb14415bd35e9509e2d914d091fec1);
+            
+    
+            var marker_c2ff688a5c9a795a819c1149d245c5e6 = L.marker(
+                [40.6866, -73.5124],
+                {
+}
+            ).addTo(marker_cluster_0de49a8ada6f53afac67a0d4b33c5aa3);
+        
+    
+            var icon_91c9e3352c4796992e6fccfd08760324 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "user",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_ac5e8bb0f20fa20f224a34cef2429d17 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2f2d38e92317bd95bdc03425e44aedf2 = $(`<div id="html_2f2d38e92317bd95bdc03425e44aedf2" style="width: 100.0%; height: 100.0%;">         <b>Patricia Russac</b><br>         I'm an elementary teacher located in Roslyn, Nassau, NY.<br>         25-year veteran.<br>         School: Buckley Country Day School<br>         Type of School: Independent<br>         Education: Master's degree completed or in progress<br>         Race/Ethnicity: White Individuals with origins in any of the original peoples of Europe, including, for example, English, German, Irish, Italian, Polish, and Scottish.         </div>`)[0];
+                popup_ac5e8bb0f20fa20f224a34cef2429d17.setContent(html_2f2d38e92317bd95bdc03425e44aedf2);
+            
+        
+
+        marker_c2ff688a5c9a795a819c1149d245c5e6.bindPopup(popup_ac5e8bb0f20fa20f224a34cef2429d17)
+        ;
+
+        
+    
+    
+            marker_c2ff688a5c9a795a819c1149d245c5e6.bindTooltip(
+                `<div>
+                     3rd - 5th grades Teacher, 25 Years Experience
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_c2ff688a5c9a795a819c1149d245c5e6.setIcon(icon_91c9e3352c4796992e6fccfd08760324);
+            
+    
+            var marker_5d8f201a7c1b7d15e3fb9b0e762b5251 = L.marker(
+                [40.7523, -74.2172],
+                {
+}
+            ).addTo(marker_cluster_0de49a8ada6f53afac67a0d4b33c5aa3);
+        
+    
+            var icon_0c7c72b8f4bc2838bfeb0d2ae20294a1 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "user",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_64e4bddcbac3ec7d9a5b374212d6e4c8 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_bec30922c8cb252cb1762b01d7abc239 = $(`<div id="html_bec30922c8cb252cb1762b01d7abc239" style="width: 100.0%; height: 100.0%;">         <b>TJ Whitaker</b><br>         I'm a high school teacher located in Maplewood, New Jersey, Essex County, New Jersey.<br>         23-year veteran.<br>         School: Columbia High School<br>         Type of School: Public<br>         Education: Doctorate of professional degree completed or in progress (e.g. PhD, EdD, JD, MD, etc.)<br>         Race/Ethnicity: Black or African American Individuals with origins in any of the Black racial groups of Africa, including, for example, African American, Jamaican, Haitian, Nigerian, Ethiopian, and Somali.         </div>`)[0];
+                popup_64e4bddcbac3ec7d9a5b374212d6e4c8.setContent(html_bec30922c8cb252cb1762b01d7abc239);
+            
+        
+
+        marker_5d8f201a7c1b7d15e3fb9b0e762b5251.bindPopup(popup_64e4bddcbac3ec7d9a5b374212d6e4c8)
+        ;
+
+        
+    
+    
+            marker_5d8f201a7c1b7d15e3fb9b0e762b5251.bindTooltip(
+                `<div>
+                     9th - 12th grades Teacher, 23 Years Experience
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_5d8f201a7c1b7d15e3fb9b0e762b5251.setIcon(icon_0c7c72b8f4bc2838bfeb0d2ae20294a1);
+            
+    
+            var marker_4f91379cdd054a51ac54a8a5c92f0f8b = L.marker(
+                [33.7344, -84.0986],
+                {
+}
+            ).addTo(marker_cluster_0de49a8ada6f53afac67a0d4b33c5aa3);
+        
+    
+            var icon_549d914951e3d8e32d2ed580c88905a7 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "user",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_ccf31e6aa1e6ed7568086e0fbee90081 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_bfb3d4a8b3d96c64751c56c5cd2c8ef0 = $(`<div id="html_bfb3d4a8b3d96c64751c56c5cd2c8ef0" style="width: 100.0%; height: 100.0%;">         <b>Tina Louise Tyler </b><br>         I'm a middle school teacher located in Lithonia, DeKalb County, Georgia.<br>         15-year veteran.<br>         School: Lithonia Middle School <br>         Type of School: Public<br>         Education: Master's degree completed or in progress<br>         Race/Ethnicity: Black or African American Individuals with origins in any of the Black racial groups of Africa, including, for example, African American, Jamaican, Haitian, Nigerian, Ethiopian, and Somali.         </div>`)[0];
+                popup_ccf31e6aa1e6ed7568086e0fbee90081.setContent(html_bfb3d4a8b3d96c64751c56c5cd2c8ef0);
+            
+        
+
+        marker_4f91379cdd054a51ac54a8a5c92f0f8b.bindPopup(popup_ccf31e6aa1e6ed7568086e0fbee90081)
+        ;
+
+        
+    
+    
+            marker_4f91379cdd054a51ac54a8a5c92f0f8b.bindTooltip(
+                `<div>
+                     6th - 8th grades Teacher, 15 Years Experience
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_4f91379cdd054a51ac54a8a5c92f0f8b.setIcon(icon_549d914951e3d8e32d2ed580c88905a7);
+            
+    
+            var marker_21f64c083d96c07c1d7bd954a2d09a6b = L.marker(
+                [41.0551, 28.9347],
+                {
+}
+            ).addTo(marker_cluster_0de49a8ada6f53afac67a0d4b33c5aa3);
+        
+    
+            var icon_071c2ca2348e2ba7a6ae3eae064413ba = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "user",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_ac342c2bb8f3ff61ffea9c58d991ca21 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d69aea6ca42eb0c3631cc91b5a4d35a8 = $(`<div id="html_d69aea6ca42eb0c3631cc91b5a4d35a8" style="width: 100.0%; height: 100.0%;">         <b>İrem ÖZTÜRK</b><br>         I'm an elementary teacher located in BURSA -TURKEY-INTERNATIONAL SCHOOL.<br>         5-year veteran.<br>         School: ÇAKIR OKULLARI<br>         Type of School: Other<br>         Education: Master's degree completed or in progress<br>         Race/Ethnicity: White Individuals with origins in any of the original peoples of Europe, including, for example, English, German, Irish, Italian, Polish, and Scottish.         </div>`)[0];
+                popup_ac342c2bb8f3ff61ffea9c58d991ca21.setContent(html_d69aea6ca42eb0c3631cc91b5a4d35a8);
+            
+        
+
+        marker_21f64c083d96c07c1d7bd954a2d09a6b.bindPopup(popup_ac342c2bb8f3ff61ffea9c58d991ca21)
+        ;
+
+        
+    
+    
+            marker_21f64c083d96c07c1d7bd954a2d09a6b.bindTooltip(
+                `<div>
+                     3rd - 5th grades Teacher, 5 Years Experience
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_21f64c083d96c07c1d7bd954a2d09a6b.setIcon(icon_071c2ca2348e2ba7a6ae3eae064413ba);
+            
+    
+            var marker_3dc5e7b2b1424b5a71172b6859205223 = L.marker(
+                [41.0551, 28.9347],
+                {
+}
+            ).addTo(marker_cluster_0de49a8ada6f53afac67a0d4b33c5aa3);
+        
+    
+            var icon_80df59d3beda52b83ef7a16030cad792 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "user",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_23b2fbf4358070cc0c4580b905a64e32 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b4a92ddf0defb26d6b80952736617e46 = $(`<div id="html_b4a92ddf0defb26d6b80952736617e46" style="width: 100.0%; height: 100.0%;">         <b>Nilüfer ERDUR</b><br>         I'm an elementary teacher located in Bursa/Turkiye.<br>         3-year veteran.<br>         School: Çakır Schools<br>         Type of School: Independent<br>         Education: Doctorate of professional degree completed or in progress (e.g. PhD, EdD, JD, MD, etc.)<br>         Race/Ethnicity: Middle Eastern or North African Individuals with origins in any of the original peoples of the Middle East or North Africa, including, for example, Lebanese, Iranian, Egyptian, Syrian, Iraqi, and Israeli.         </div>`)[0];
+                popup_23b2fbf4358070cc0c4580b905a64e32.setContent(html_b4a92ddf0defb26d6b80952736617e46);
+            
+        
+
+        marker_3dc5e7b2b1424b5a71172b6859205223.bindPopup(popup_23b2fbf4358070cc0c4580b905a64e32)
+        ;
+
+        
+    
+    
+            marker_3dc5e7b2b1424b5a71172b6859205223.bindTooltip(
+                `<div>
+                     3rd - 5th grades Teacher, 3 Years Experience
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_3dc5e7b2b1424b5a71172b6859205223.setIcon(icon_80df59d3beda52b83ef7a16030cad792);
+            
+    
+            var marker_3b921ff0c1f7c2f88d23f5173bd5b825 = L.marker(
+                [41.1684, -73.8498],
+                {
+}
+            ).addTo(marker_cluster_0de49a8ada6f53afac67a0d4b33c5aa3);
+        
+    
+            var icon_0bdea90c4e1cc09f35ae6ad9519b9da3 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "user",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_abdebe7ed729807ee844fb6394914b2f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_dbd16bcfb22d4074078de494ac179358 = $(`<div id="html_dbd16bcfb22d4074078de494ac179358" style="width: 100.0%; height: 100.0%;">         <b>Marina pisto lombardo</b><br>         I'm an elementary teacher located in Sleepy Hollow, New York.<br>         17-year veteran.<br>         School: Pocantico Hills Central School <br>         Type of School: Public<br>         Education: Master's degree completed or in progress<br>         Race/Ethnicity: White Individuals with origins in any of the original peoples of Europe, including, for example, English, German, Irish, Italian, Polish, and Scottish.         </div>`)[0];
+                popup_abdebe7ed729807ee844fb6394914b2f.setContent(html_dbd16bcfb22d4074078de494ac179358);
+            
+        
+
+        marker_3b921ff0c1f7c2f88d23f5173bd5b825.bindPopup(popup_abdebe7ed729807ee844fb6394914b2f)
+        ;
+
+        
+    
+    
+            marker_3b921ff0c1f7c2f88d23f5173bd5b825.bindTooltip(
+                `<div>
+                     3rd - 5th grades Teacher, 17 Years Experience
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_3b921ff0c1f7c2f88d23f5173bd5b825.setIcon(icon_0bdea90c4e1cc09f35ae6ad9519b9da3);
+            
+    
+            var marker_cd9c2c9d620f5a00234793c6431b3213 = L.marker(
+                [33.5637, -84.2112],
+                {
+}
+            ).addTo(marker_cluster_0de49a8ada6f53afac67a0d4b33c5aa3);
+        
+    
+            var icon_4941af2b11f299b3eeeeb5cb57489aec = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "user",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_46fe55358c6d7bdb9509f473e00bd2c7 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0fbcf3ba651547df3e2fa6aec624cf56 = $(`<div id="html_0fbcf3ba651547df3e2fa6aec624cf56" style="width: 100.0%; height: 100.0%;">         <b>Cassandra Norsworthy</b><br>         I'm a high school teacher located in Duluth, GA.<br>         17-year veteran.<br>         School: Georgia Connections Academy<br>         Type of School: Other<br>         Education: Master's degree completed or in progress<br>         Race/Ethnicity: White Individuals with origins in any of the original peoples of Europe, including, for example, English, German, Irish, Italian, Polish, and Scottish.         </div>`)[0];
+                popup_46fe55358c6d7bdb9509f473e00bd2c7.setContent(html_0fbcf3ba651547df3e2fa6aec624cf56);
+            
+        
+
+        marker_cd9c2c9d620f5a00234793c6431b3213.bindPopup(popup_46fe55358c6d7bdb9509f473e00bd2c7)
+        ;
+
+        
+    
+    
+            marker_cd9c2c9d620f5a00234793c6431b3213.bindTooltip(
+                `<div>
+                     9th - 12th grades Teacher, 17 Years Experience
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_cd9c2c9d620f5a00234793c6431b3213.setIcon(icon_4941af2b11f299b3eeeeb5cb57489aec);
+            
+    
+            var marker_2a63fe0b0cefcf7ba743b79f30d25c54 = L.marker(
+                [29.7646, -95.3657],
+                {
+}
+            ).addTo(marker_cluster_0de49a8ada6f53afac67a0d4b33c5aa3);
+        
+    
+            var icon_5b82be626dd4ea8dd97bf97619c141b3 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "user",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_75c3f8f2f9ffd09ae180ba42c20fcc79 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d4bec8d394a81d354143fda0e8791df2 = $(`<div id="html_d4bec8d394a81d354143fda0e8791df2" style="width: 100.0%; height: 100.0%;">         <b>Sanjay Sharma</b><br>         I'm a high school teacher located in Tamuning, Guam.<br>         21-year veteran.<br>         School: John F. Kennedy High School<br>         Type of School: Public<br>         Education: Doctorate of professional degree completed or in progress (e.g. PhD, EdD, JD, MD, etc.)<br>         Race/Ethnicity: Asian or Asian American Individuals with origins in any of the original peoples of Central or East Asia, Southeast Asia, or South Asia, including, for example, Chinese, Asian Indian, Filipino, Vietnamese, Korean, and Japanese.         </div>`)[0];
+                popup_75c3f8f2f9ffd09ae180ba42c20fcc79.setContent(html_d4bec8d394a81d354143fda0e8791df2);
+            
+        
+
+        marker_2a63fe0b0cefcf7ba743b79f30d25c54.bindPopup(popup_75c3f8f2f9ffd09ae180ba42c20fcc79)
+        ;
+
+        
+    
+    
+            marker_2a63fe0b0cefcf7ba743b79f30d25c54.bindTooltip(
+                `<div>
+                     9th - 12th grades Teacher, 21 Years Experience
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_2a63fe0b0cefcf7ba743b79f30d25c54.setIcon(icon_5b82be626dd4ea8dd97bf97619c141b3);
+            
+    
+            var marker_1b20ad8ae6c476d03132eff28eaa0b32 = L.marker(
+                [29.7438, -95.4422],
+                {
+}
+            ).addTo(marker_cluster_0de49a8ada6f53afac67a0d4b33c5aa3);
+        
+    
+            var icon_17da5f474163362c15972bb094c2414e = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "user",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_d4f0bc09623513ec3013d92135a450ef = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1b526098c09dca9cf0796a81fc790aaf = $(`<div id="html_1b526098c09dca9cf0796a81fc790aaf" style="width: 100.0%; height: 100.0%;">         <b>Claire Cummins Lorenz</b><br>         I'm a middle school teacher located in Houston Harris Texas.<br>         24-year veteran.<br>         School: John J. Pershing Middle School<br>         Type of School: Public<br>         Education: Bachelor's degree completed or in progress<br>         Race/Ethnicity: White Individuals with origins in any of the original peoples of Europe, including, for example, English, German, Irish, Italian, Polish, and Scottish.         </div>`)[0];
+                popup_d4f0bc09623513ec3013d92135a450ef.setContent(html_1b526098c09dca9cf0796a81fc790aaf);
+            
+        
+
+        marker_1b20ad8ae6c476d03132eff28eaa0b32.bindPopup(popup_d4f0bc09623513ec3013d92135a450ef)
+        ;
+
+        
+    
+    
+            marker_1b20ad8ae6c476d03132eff28eaa0b32.bindTooltip(
+                `<div>
+                     6th - 8th grades Teacher, 24 Years Experience
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_1b20ad8ae6c476d03132eff28eaa0b32.setIcon(icon_17da5f474163362c15972bb094c2414e);
+            
+    
+            var marker_7e4b531bfaba32ba77708c65aafbbc7d = L.marker(
+                [41.1462, -73.9966],
+                {
+}
+            ).addTo(marker_cluster_0de49a8ada6f53afac67a0d4b33c5aa3);
+        
+    
+            var icon_0191a53148c67efdecb46cf529bd9fdb = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "user",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_e73ed4dd693f2644bae05c641a6ff309 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_825b7b1b370d4d6af85c4bf7d7419e05 = $(`<div id="html_825b7b1b370d4d6af85c4bf7d7419e05" style="width: 100.0%; height: 100.0%;">         <b>Marina Lombardo</b><br>         I'm an elementary teacher located in Sleepy Hollow, New York.<br>         17-year veteran.<br>         School: Pocantico Hills Central School<br>         Type of School: Public<br>         Education: Master's degree completed or in progress<br>         Race/Ethnicity: White Individuals with origins in any of the original peoples of Europe, including, for example, English, German, Irish, Italian, Polish, and Scottish.         </div>`)[0];
+                popup_e73ed4dd693f2644bae05c641a6ff309.setContent(html_825b7b1b370d4d6af85c4bf7d7419e05);
+            
+        
+
+        marker_7e4b531bfaba32ba77708c65aafbbc7d.bindPopup(popup_e73ed4dd693f2644bae05c641a6ff309)
+        ;
+
+        
+    
+    
+            marker_7e4b531bfaba32ba77708c65aafbbc7d.bindTooltip(
+                `<div>
+                     3rd - 5th grades Teacher, 17 Years Experience
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_7e4b531bfaba32ba77708c65aafbbc7d.setIcon(icon_0191a53148c67efdecb46cf529bd9fdb);
+            
+    
+            var marker_b5c9a2506af9eca9335ea8dbfbc0a273 = L.marker(
+                [40.8125, -74.2134],
+                {
+}
+            ).addTo(marker_cluster_0de49a8ada6f53afac67a0d4b33c5aa3);
+        
+    
+            var icon_89fb6bbe24b688553ec5a9217b9b1384 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "user",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_e7ab10ef423708d7ee1a584d6daa9e42 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1807c2524b91e94f81336035a3da0b9c = $(`<div id="html_1807c2524b91e94f81336035a3da0b9c" style="width: 100.0%; height: 100.0%;">         <b>Allyson Smith </b><br>         I'm a high school teacher located in City of Orange,  nj.<br>         19-year veteran.<br>         School: Orange High School <br>         Type of School: Public<br>         Education: Master's degree completed or in progress<br>         Race/Ethnicity: White Individuals with origins in any of the original peoples of Europe, including, for example, English, German, Irish, Italian, Polish, and Scottish.         </div>`)[0];
+                popup_e7ab10ef423708d7ee1a584d6daa9e42.setContent(html_1807c2524b91e94f81336035a3da0b9c);
+            
+        
+
+        marker_b5c9a2506af9eca9335ea8dbfbc0a273.bindPopup(popup_e7ab10ef423708d7ee1a584d6daa9e42)
+        ;
+
+        
+    
+    
+            marker_b5c9a2506af9eca9335ea8dbfbc0a273.bindTooltip(
+                `<div>
+                     9th - 12th grades Teacher, 19 Years Experience
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_b5c9a2506af9eca9335ea8dbfbc0a273.setIcon(icon_89fb6bbe24b688553ec5a9217b9b1384);
+            
+    
+            var marker_be24e8e82ea052d984935e260ccafc87 = L.marker(
+                [14.4324, 120.9387],
+                {
+}
+            ).addTo(marker_cluster_0de49a8ada6f53afac67a0d4b33c5aa3);
+        
+    
+            var icon_b9464e7c30eba3beec0a67965b92020e = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "user",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_ce586f75fedb7df3161f9057acd24633 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ed47206c23eae6525e205aa701bbd589 = $(`<div id="html_ed47206c23eae6525e205aa701bbd589" style="width: 100.0%; height: 100.0%;">         <b>Hadassah Doss</b><br>         I'm an elementary teacher located in Silang, Cavite, Philippines.<br>         19-year veteran.<br>         School: AIIAS Academy<br>         Type of School: Parochial<br>         Education: Master's degree completed or in progress<br>         Race/Ethnicity: Hispanic or Latino Includes individuals of Mexican, Puerto Rican, Salvadoran, Cuban, Dominican, Guatemalan, and other Central or South American or Spanish culture or origin.         </div>`)[0];
+                popup_ce586f75fedb7df3161f9057acd24633.setContent(html_ed47206c23eae6525e205aa701bbd589);
+            
+        
+
+        marker_be24e8e82ea052d984935e260ccafc87.bindPopup(popup_ce586f75fedb7df3161f9057acd24633)
+        ;
+
+        
+    
+    
+            marker_be24e8e82ea052d984935e260ccafc87.bindTooltip(
+                `<div>
+                     3rd - 5th grades Teacher, 19 Years Experience
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_be24e8e82ea052d984935e260ccafc87.setIcon(icon_b9464e7c30eba3beec0a67965b92020e);
+            
+    
+            var marker_eebd3060c2b135cd5342432802034793 = L.marker(
+                [40.8, -73.9763],
+                {
+}
+            ).addTo(marker_cluster_0de49a8ada6f53afac67a0d4b33c5aa3);
+        
+    
+            var icon_b3717e327acaa229b67125d3fbdc55d3 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "user",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_ea53dd29ba3d8917b556e273d79ad7fd = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_45465e7a1caf46056db0307fb577a8a1 = $(`<div id="html_45465e7a1caf46056db0307fb577a8a1" style="width: 100.0%; height: 100.0%;">         <b>Jamie Solis</b><br>         I'm a middle school teacher located in New York, NY.<br>         15-year veteran.<br>         School: Cathedral School of St. John the Divine<br>         Type of School: Independent<br>         Education: Master's degree completed or in progress<br>         Race/Ethnicity: Asian or Asian American Individuals with origins in any of the original peoples of Central or East Asia, Southeast Asia, or South Asia, including, for example, Chinese, Asian Indian, Filipino, Vietnamese, Korean, and Japanese.         </div>`)[0];
+                popup_ea53dd29ba3d8917b556e273d79ad7fd.setContent(html_45465e7a1caf46056db0307fb577a8a1);
+            
+        
+
+        marker_eebd3060c2b135cd5342432802034793.bindPopup(popup_ea53dd29ba3d8917b556e273d79ad7fd)
+        ;
+
+        
+    
+    
+            marker_eebd3060c2b135cd5342432802034793.bindTooltip(
+                `<div>
+                     6th - 8th grades Teacher, 15 Years Experience
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_eebd3060c2b135cd5342432802034793.setIcon(icon_b3717e327acaa229b67125d3fbdc55d3);
+            
+    
+            var marker_4a3b7254b75f43b5857b1115c48db1e2 = L.marker(
+                [14.5448, 120.99],
+                {
+}
+            ).addTo(marker_cluster_0de49a8ada6f53afac67a0d4b33c5aa3);
+        
+    
+            var icon_48b37adf498a9c131480b395c643d383 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "user",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_794938efc5375a53d518f87c7679651a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_04fbda67ba95d9ff1be454913b2f291a = $(`<div id="html_04fbda67ba95d9ff1be454913b2f291a" style="width: 100.0%; height: 100.0%;">         <b>Starcrest Alcorcon</b><br>         I'm a middle school teacher located in Manila Philippines.<br>         15-year veteran.<br>         School: ISM<br>         Type of School: Independent<br>         Education: Master's degree completed or in progress<br>         Race/Ethnicity: Asian or Asian American Individuals with origins in any of the original peoples of Central or East Asia, Southeast Asia, or South Asia, including, for example, Chinese, Asian Indian, Filipino, Vietnamese, Korean, and Japanese.         </div>`)[0];
+                popup_794938efc5375a53d518f87c7679651a.setContent(html_04fbda67ba95d9ff1be454913b2f291a);
+            
+        
+
+        marker_4a3b7254b75f43b5857b1115c48db1e2.bindPopup(popup_794938efc5375a53d518f87c7679651a)
+        ;
+
+        
+    
+    
+            marker_4a3b7254b75f43b5857b1115c48db1e2.bindTooltip(
+                `<div>
+                     6th - 8th grades Teacher, 15 Years Experience
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_4a3b7254b75f43b5857b1115c48db1e2.setIcon(icon_48b37adf498a9c131480b395c643d383);
+            
+    
+            var marker_56fbe574a547926e27adcd46df262a50 = L.marker(
+                [50.9298, 6.9489],
+                {
+}
+            ).addTo(marker_cluster_0de49a8ada6f53afac67a0d4b33c5aa3);
+        
+    
+            var icon_5c9643b3738fc56925e56d67831faaca = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "user",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_3228e4253964c4ce7ddb38da4f497494 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_60cc3cd395da93b7342ae526180e7982 = $(`<div id="html_60cc3cd395da93b7342ae526180e7982" style="width: 100.0%; height: 100.0%;">         <b>Edward Parker</b><br>         I'm a high school teacher located in Cologne, Germany.<br>         23-year veteran.<br>         School: Cologne International School<br>         Type of School: Independent<br>         Education: Master's degree completed or in progress<br>         Race/Ethnicity: White Individuals with origins in any of the original peoples of Europe, including, for example, English, German, Irish, Italian, Polish, and Scottish.         </div>`)[0];
+                popup_3228e4253964c4ce7ddb38da4f497494.setContent(html_60cc3cd395da93b7342ae526180e7982);
+            
+        
+
+        marker_56fbe574a547926e27adcd46df262a50.bindPopup(popup_3228e4253964c4ce7ddb38da4f497494)
+        ;
+
+        
+    
+    
+            marker_56fbe574a547926e27adcd46df262a50.bindTooltip(
+                `<div>
+                     9th - 12th grades Teacher, 23 Years Experience
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_56fbe574a547926e27adcd46df262a50.setIcon(icon_5c9643b3738fc56925e56d67831faaca);
+            
+    
+            var marker_91fee7727fe4dd1a02b21c4c3f148598 = L.marker(
+                [29.675, -95.486],
+                {
+}
+            ).addTo(marker_cluster_0de49a8ada6f53afac67a0d4b33c5aa3);
+        
+    
+            var icon_6b4ef141fe3ec4f2c2f458c103eaab23 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "user",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_d16898ece0ce95b24b88b46cf8e73982 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_5bc5565e30c0c2125db445d61a350ed8 = $(`<div id="html_5bc5565e30c0c2125db445d61a350ed8" style="width: 100.0%; height: 100.0%;">         <b>Allen Schagene </b><br>         I'm an elementary teacher located in Houston, Harris, Texas l.<br>         12-year veteran.<br>         School: The Shlenker School <br>         Type of School: Independent<br>         Education: Master's degree completed or in progress<br>         Race/Ethnicity: White Individuals with origins in any of the original peoples of Europe, including, for example, English, German, Irish, Italian, Polish, and Scottish.         </div>`)[0];
+                popup_d16898ece0ce95b24b88b46cf8e73982.setContent(html_5bc5565e30c0c2125db445d61a350ed8);
+            
+        
+
+        marker_91fee7727fe4dd1a02b21c4c3f148598.bindPopup(popup_d16898ece0ce95b24b88b46cf8e73982)
+        ;
+
+        
+    
+    
+            marker_91fee7727fe4dd1a02b21c4c3f148598.bindTooltip(
+                `<div>
+                     3rd - 5th grades Teacher, 12 Years Experience
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_91fee7727fe4dd1a02b21c4c3f148598.setIcon(icon_6b4ef141fe3ec4f2c2f458c103eaab23);
+            
+    
+            marker_cluster_0de49a8ada6f53afac67a0d4b33c5aa3.addTo(map_99aa8a6ed2f03f3f641a083c5900947f);
+        
+    
+            tile_layer_dee367adff6a4948a7e480a7b3c4127e.addTo(map_99aa8a6ed2f03f3f641a083c5900947f);
+        
+    
+                marker_f8626fa66dbbe248eb63368af79ba034.setIcon(icon_eddb14415bd35e9509e2d914d091fec1);
+            
+    
+                marker_c2ff688a5c9a795a819c1149d245c5e6.setIcon(icon_91c9e3352c4796992e6fccfd08760324);
+            
+    
+                marker_5d8f201a7c1b7d15e3fb9b0e762b5251.setIcon(icon_0c7c72b8f4bc2838bfeb0d2ae20294a1);
+            
+    
+                marker_4f91379cdd054a51ac54a8a5c92f0f8b.setIcon(icon_549d914951e3d8e32d2ed580c88905a7);
+            
+    
+                marker_21f64c083d96c07c1d7bd954a2d09a6b.setIcon(icon_071c2ca2348e2ba7a6ae3eae064413ba);
+            
+    
+                marker_3dc5e7b2b1424b5a71172b6859205223.setIcon(icon_80df59d3beda52b83ef7a16030cad792);
+            
+    
+                marker_3b921ff0c1f7c2f88d23f5173bd5b825.setIcon(icon_0bdea90c4e1cc09f35ae6ad9519b9da3);
+            
+    
+                marker_cd9c2c9d620f5a00234793c6431b3213.setIcon(icon_4941af2b11f299b3eeeeb5cb57489aec);
+            
+    
+                marker_2a63fe0b0cefcf7ba743b79f30d25c54.setIcon(icon_5b82be626dd4ea8dd97bf97619c141b3);
+            
+    
+                marker_1b20ad8ae6c476d03132eff28eaa0b32.setIcon(icon_17da5f474163362c15972bb094c2414e);
+            
+    
+                marker_7e4b531bfaba32ba77708c65aafbbc7d.setIcon(icon_0191a53148c67efdecb46cf529bd9fdb);
+            
+    
+                marker_b5c9a2506af9eca9335ea8dbfbc0a273.setIcon(icon_89fb6bbe24b688553ec5a9217b9b1384);
+            
+    
+                marker_be24e8e82ea052d984935e260ccafc87.setIcon(icon_b9464e7c30eba3beec0a67965b92020e);
+            
+    
+                marker_eebd3060c2b135cd5342432802034793.setIcon(icon_b3717e327acaa229b67125d3fbdc55d3);
+            
+    
+                marker_4a3b7254b75f43b5857b1115c48db1e2.setIcon(icon_48b37adf498a9c131480b395c643d383);
+            
+    
+                marker_56fbe574a547926e27adcd46df262a50.setIcon(icon_5c9643b3738fc56925e56d67831faaca);
+            
+    
+                marker_91fee7727fe4dd1a02b21c4c3f148598.setIcon(icon_6b4ef141fe3ec4f2c2f458c103eaab23);
+            
+    
+            marker_cluster_0de49a8ada6f53afac67a0d4b33c5aa3.addTo(map_99aa8a6ed2f03f3f641a083c5900947f);
+        
+    
+            tile_layer_dee367adff6a4948a7e480a7b3c4127e.addTo(map_99aa8a6ed2f03f3f641a083c5900947f);
+        
+    
+                marker_f8626fa66dbbe248eb63368af79ba034.setIcon(icon_eddb14415bd35e9509e2d914d091fec1);
+            
+    
+                marker_c2ff688a5c9a795a819c1149d245c5e6.setIcon(icon_91c9e3352c4796992e6fccfd08760324);
+            
+    
+                marker_5d8f201a7c1b7d15e3fb9b0e762b5251.setIcon(icon_0c7c72b8f4bc2838bfeb0d2ae20294a1);
+            
+    
+                marker_4f91379cdd054a51ac54a8a5c92f0f8b.setIcon(icon_549d914951e3d8e32d2ed580c88905a7);
+            
+    
+                marker_21f64c083d96c07c1d7bd954a2d09a6b.setIcon(icon_071c2ca2348e2ba7a6ae3eae064413ba);
+            
+    
+                marker_3dc5e7b2b1424b5a71172b6859205223.setIcon(icon_80df59d3beda52b83ef7a16030cad792);
+            
+    
+                marker_3b921ff0c1f7c2f88d23f5173bd5b825.setIcon(icon_0bdea90c4e1cc09f35ae6ad9519b9da3);
+            
+    
+                marker_cd9c2c9d620f5a00234793c6431b3213.setIcon(icon_4941af2b11f299b3eeeeb5cb57489aec);
+            
+    
+                marker_2a63fe0b0cefcf7ba743b79f30d25c54.setIcon(icon_5b82be626dd4ea8dd97bf97619c141b3);
+            
+    
+                marker_1b20ad8ae6c476d03132eff28eaa0b32.setIcon(icon_17da5f474163362c15972bb094c2414e);
+            
+    
+                marker_7e4b531bfaba32ba77708c65aafbbc7d.setIcon(icon_0191a53148c67efdecb46cf529bd9fdb);
+            
+    
+                marker_b5c9a2506af9eca9335ea8dbfbc0a273.setIcon(icon_89fb6bbe24b688553ec5a9217b9b1384);
+            
+    
+                marker_be24e8e82ea052d984935e260ccafc87.setIcon(icon_b9464e7c30eba3beec0a67965b92020e);
+            
+    
+                marker_eebd3060c2b135cd5342432802034793.setIcon(icon_b3717e327acaa229b67125d3fbdc55d3);
+            
+    
+                marker_4a3b7254b75f43b5857b1115c48db1e2.setIcon(icon_48b37adf498a9c131480b395c643d383);
+            
+    
+                marker_56fbe574a547926e27adcd46df262a50.setIcon(icon_5c9643b3738fc56925e56d67831faaca);
+            
+    
+                marker_91fee7727fe4dd1a02b21c4c3f148598.setIcon(icon_6b4ef141fe3ec4f2c2f458c103eaab23);
+            
+    
+            marker_cluster_0de49a8ada6f53afac67a0d4b33c5aa3.addTo(map_99aa8a6ed2f03f3f641a083c5900947f);
+        
+</script>
+</html>
